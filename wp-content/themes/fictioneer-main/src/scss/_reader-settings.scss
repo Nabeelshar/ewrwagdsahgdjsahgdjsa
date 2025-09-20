@@ -1,0 +1,82 @@
+@use 'common/_functions' as *;
+@use 'common/_mixins' as *;
+@use 'common/_variables' as *;
+
+.reader-settings {
+  --modal-overlay: transparent;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .select-wrapper {
+    &:not(:last-child) select {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+
+  .button {
+    font-size: 16px;
+    padding: 0 0 0 2px;
+    border-radius: 0 var(--r, 0) var(--r, 0) 0;
+    height: 26px;
+    width: 26px;
+    min-width: auto;
+
+    &--right {
+      --r: var(--layout-border-radius-small);
+      padding: 0 2px 0 0;
+    }
+  }
+
+  &__toggles {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px;
+  }
+
+  &__toggle {
+    border-radius: 50%;
+
+    &[aria-checked="true"] {
+      .reader-settings__toggle-icon {
+        background: var(--toggle-background-checked);
+        color: var(--toggle-color-checked);
+        border-color: var(--toggle-border-checked);
+
+        &:hover {
+          background: var(--toggle-background-hover);
+          color: var(--toggle-color-checked-hover);
+          border-color: var(--toggle-border-hover);
+        }
+      }
+    }
+  }
+
+  // Needs higher specificity to override icon font
+  &__toggle-icon[class] {
+    display: grid;
+    place-content: center;
+    background: var(--toggle-background);
+    color: var(--toggle-color);
+    font-size: 12px;
+    line-height: 1;
+    text-shadow: none;
+    border: 1.5px solid var(--toggle-border);
+    border-radius: 50%;
+    height: 26px;
+    min-width: 26px;
+    transition: border-color, background, color;
+    transition-duration: var(--transition-duration);
+
+    &:hover {
+      color: var(--toggle-color-hover);
+      border-color: var(--toggle-border-hover);
+    }
+  }
+}

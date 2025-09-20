@@ -1,0 +1,106 @@
+@use 'common/_functions' as *;
+@use 'common/_mixins' as *;
+@use 'common/_variables' as *;
+
+.icon-menu {
+  display: flex;
+  color: var(--navigation-color);
+
+  .menu-item {
+    :is(a, label, button):where(:not(._no-menu-item-style)) {
+      display: flex;
+      align-items: center;
+      color: var(--navigation-color);
+      font-size: var(--navigation-font-size);
+      font-weight: var(--font-weight-navigation);
+      letter-spacing: 0;
+      padding: 0 10px;
+      height: var(--navigation-height);
+
+      &:hover {
+        color: var(--navigation-color-hover);
+      }
+    }
+
+    .sub-menu {
+      :where(a, label, button):where(:not(._no-menu-item-style)) {
+        color: var(--navigation-subitem-color, var(--navigation-color));
+
+        &:hover {
+          color: var(--navigation-subitem-color-hover, var(--navigation-color-hover));
+        }
+      }
+    }
+
+    &:hover,
+    &:focus-within {
+      .follow-menu-item {
+        &:not(._loaded) {
+          .fa-spinner {
+            display: block;
+            content-visibility: visible;
+          }
+
+          .icon._fa-bell {
+            display: none;
+            content-visibility: hidden;
+          }
+        }
+      }
+    }
+  }
+
+  > .menu-item {
+    @include bp(desktop) {
+      border-radius: var(--layout-border-radius-small);
+    }
+  }
+
+  .sub-menu .menu-item :where(a, label, button):where(:not(._no-menu-item-style)) {
+    padding: 0 1rem;
+  }
+
+  .user-profile-image {
+    border-radius: 50%;
+    height: 1.2em;
+    width: 1.2em;
+    box-shadow: 0 0 1px black;
+  }
+
+  .icon._user {
+    transform: translate(0, 0) scale(1.725);
+  }
+
+  .follow-menu-item {
+    padding: 0 8px;
+    min-width: 34px;
+
+    > :is(i, .icon) {
+      margin: 0 auto;
+    }
+
+    .fa-spinner {
+      display: none;
+      content-visibility: hidden;
+    }
+  }
+}
+
+.icon-menu._in-navigation {
+  display: none;
+  content-visibility: hidden;
+
+  @include bp(desktop) {
+    display: flex;
+    content-visibility: visible;
+  }
+}
+
+.mobile-menu {
+  .icon-menu {
+    .sub-menu {
+      display: none;
+      content-visibility: hidden;
+    }
+  }
+}
